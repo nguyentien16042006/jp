@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きょうしつ Audio Script — Chủ đề 1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&family=Mulish:wght@300;400;600;700;800;900&display=swap');
+
+:root {
+  --bg:      #0e0f13;
+  --surface: #16181f;
+  --card:    #1c1f28;
+  --border:  #2a2d3a;
+  --border2: #343848;
+  --gold:    #e8b84b;
+  --gold2:   #c9953a;
+  --red:     #e05a4e;
+  --green:   #4eba7a;
+  --blue:    #5b9cf6;
+  --purple:  #9b7fe8;
+  --text:    #e8e4da;
+  --muted:   #7a7d8e;
+  --dim:     #4a4d5e;
+
+  --T:  #5b9cf6;   /* teacher */
+  --S:  #4eba7a;   /* student Minh */
+  --S2: #e8b84b;   /* student Lan */
+  --ALL:#9b7fe8;   /* class together */
+  --SFX:#4a4d5e;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Mulish', 'Noto Sans JP', sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── NOISE TEXTURE overlay ─── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top:0; z-index:100;
+  background: rgba(14,15,19,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  height: 56px;
+  display: flex; align-items: center; gap: 16px;
+}
+.topbar-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.topbar-logo span { color: var(--muted); font-size:0.7rem; font-family:'DM Mono',monospace; margin-left:8px; }
+.topbar-right { margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.tb-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 13px;
+  font-size: 0.7rem;
+  font-family: 'DM Mono', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.tb-btn:hover { border-color: var(--border2); color: var(--text); }
+.tb-btn.on { background: var(--gold); color: #0e0f13; border-color: var(--gold); font-weight:700; }
+.speed-wrap { display:flex; align-items:center; gap:6px; }
+.speed-wrap label { font-size:0.65rem; color:var(--muted); font-family:'DM Mono',monospace; }
+.speed-wrap select {
+  background: var(--card); border:1px solid var(--border);
+  color: var(--text); border-radius:6px; padding:4px 6px;
+  font-size:0.68rem; font-family:'DM Mono',monospace; cursor:pointer;
+  outline:none;
+}
+.speed-wrap select option { background:#1c1f28; }
+
+/* ─── MAIN ─── */
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 16px 100px;
+  position: relative; z-index:1;
+}
+
+/* ─── HERO ─── */
+.hero {
+  text-align:center;
+  padding: 36px 20px 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(232,184,75,0.12);
+  border: 1px solid rgba(232,184,75,0.35);
+  color: var(--gold);
+  border-radius: 20px;
+  padding: 3px 14px;
+  font-size: 0.65rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.hero h1 .jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  color: var(--gold);
+}
+.hero-sub { color: var(--muted); font-size: 0.78rem; margin-top: 8px; }
+.hero-legend {
+  display: flex; justify-content:center; gap:20px; flex-wrap:wrap;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.leg { display:flex; align-items:center; gap:7px; font-size:0.72rem; color:var(--muted); }
+.leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.leg-jp { font-family:'Noto Sans JP',sans-serif; font-weight:700; }
+
+/* ─── GUIDE BOX ─── */
+.guide {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.guide strong { color: var(--gold); }
+.guide code {
+  background: rgba(255,255,255,0.06);
+  border-radius:4px;
+  padding:1px 6px;
+  font-family:'DM Mono',monospace;
+  font-size:0.68rem;
+  color: var(--text);
+}
+
+/* ─── SCENE ─── */
+.scene {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.scene:hover { border-color: var(--border2); }
+
+.scene-head {
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.sc-num {
+  width:34px; height:34px; border-radius:50%;
+  background: var(--card);
+  border: 2px solid var(--border2);
+  color: var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono',monospace;
+  font-size:0.8rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+.sc-info { flex:1; min-width:0; }
+.sc-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.sc-title .jp-t { font-family:'Noto Sans JP',sans-serif; font-weight:900; color:var(--gold); font-size:0.85rem; }
+.sc-sub { font-size:0.68rem; color:var(--muted); margin-top:3px; font-family:'DM Mono',monospace; }
+.sc-tags { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+.sc-tag {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 0.6rem;
+  color: var(--muted);
+  font-family:'DM Mono',monospace;
+}
+
+.play-all-btn {
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #0e0f13;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 18px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  font-family: 'Mulish', sans-serif;
+  cursor: pointer;
+  flex-shrink:0;
+  letter-spacing:0.5px;
+  transition: all 0.15s;
+  display:flex; align-items:center; gap:6px;
+  box-shadow: 0 2px 12px rgba(232,184,75,0.25);
+}
+.play-all-btn:hover { transform:translateY(-1px); box-shadow: 0 4px 18px rgba(232,184,75,0.4); }
+.play-all-btn.stop { background: linear-gradient(135deg, #c0392b, var(--red)); color:#fff; box-shadow:none; }
+
+/* ─── SETTING LINE ─── */
+.setting {
+  padding: 9px 20px;
+  background: rgba(232,184,75,0.04);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.68rem;
+  color: var(--dim);
+  font-family: 'DM Mono', monospace;
+  display:flex; align-items:center; gap:8px;
+  font-style:italic;
+}
+.setting::before { content:'🎬'; font-style:normal; font-size:0.8rem; }
+
+/* ─── DIALOGUE LINES ─── */
+.dlines { padding: 4px 0 8px; }
+
+.dline {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.1s;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.dline:last-child { border-bottom: none; }
+.dline:hover { background: rgba(255,255,255,0.025); }
+.dline.active { background: rgba(232,184,75,0.06); }
+.dline.active::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0; width:3px;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
+}
+
+.dline.sfx {
+  cursor:default;
+  padding: 5px 20px;
+}
+.dline.sfx:hover { background:transparent; }
+.sfx-inner {
+  font-size: 0.64rem;
+  color: var(--dim);
+  font-family: 'DM Mono', monospace;
+  font-style:italic;
+  padding: 3px 0;
+}
+
+/* Speaker avatar col */
+.av-col {
+  width: 56px;
+  flex-shrink: 0;
+  padding: 14px 0 12px 16px;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1rem;
+  border: 2px solid;
+  background: var(--card);
+  transition: transform 0.15s;
+}
+.dline.active .avatar { transform: scale(1.1); }
+.av-name {
+  font-size: 0.5rem;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.av-T  { border-color: var(--T);  } .av-name.T  { color: var(--T);  }
+.av-S  { border-color: var(--S);  } .av-name.S  { color: var(--S);  }
+.av-S2 { border-color: var(--S2); } .av-name.S2 { color: var(--S2); }
+.av-All{ border-color: var(--ALL);} .av-name.All{ color: var(--ALL); }
+
+/* Speech content col */
+.sp-col {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px 12px 10px;
+}
+.jp-text {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text);
+}
+.jp-text .hl {
+  background: rgba(232,184,75,0.18);
+  color: var(--gold);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+.roma-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--dim);
+  margin-top: 3px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.vn-text {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border2);
+  line-height: 1.5;
+}
+
+/* Play btn col */
+.btn-col {
+  padding: 12px 14px 12px 6px;
+  display:flex; align-items:flex-start;
+}
+.line-play {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  cursor: pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 0.65rem;
+  transition: all 0.15s;
+  flex-shrink:0;
+}
+.line-play:hover { background: var(--gold); color:#0e0f13; border-color:var(--gold); }
+.dline.active .line-play { background: var(--gold); color:#0e0f13; border-color:var(--gold); animation: pulse 1s ease-in-out infinite; }
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(232,184,75,0.4); }
+  50%      { box-shadow: 0 0 0 6px rgba(232,184,75,0); }
+}
+
+/* ─── VOCAB STRIP ─── */
+.vocab-strip {
+  padding: 12px 18px 14px;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--border);
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+}
+.vocab-strip-label {
+  font-size: 0.58rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing:1px;
+  margin-right:4px;
+  flex-shrink:0;
+}
+.v-chip {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor:pointer;
+  font-size: 0.68rem;
+  display:flex; gap:5px; align-items:center;
+  transition: all 0.12s;
+}
+.v-chip:hover { border-color: var(--gold); }
+.v-chip .jp { font-family:'Noto Sans JP',sans-serif; font-weight:700; color:var(--text); font-size:0.8rem; }
+.v-chip .vn { color:var(--dim); font-size:0.6rem; }
+
+/* ─── SCRIPT MODE ─── */
+.script-overlay {
+  display:none;
+  position: fixed; inset:0; z-index:200;
+  background: #0a0b0e;
+  overflow-y:auto;
+  padding: 30px 20px;
+}
+.script-overlay.open { display:block; }
+.script-header {
+  max-width:700px; margin:0 auto 24px;
+  display:flex; align-items:center; gap:14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.script-header h2 {
+  font-family:'DM Serif Display',serif;
+  color:var(--gold);
+  font-size:1.3rem;
+}
+.script-header p { color:var(--muted); font-size:0.72rem; margin-top:3px; }
+.close-script {
+  margin-left:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:8px;
+  padding:7px 16px;
+  cursor:pointer;
+  font-size:0.72rem;
+  font-family:'DM Mono',monospace;
+}
+#script-content {
+  max-width:700px;
+  margin: 0 auto;
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;
+  line-height:2;
+  color: var(--text);
+  white-space:pre-wrap;
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding: 28px 32px;
+}
+#script-content .sc-hdr { color:var(--gold); font-weight:700; font-size:0.85rem; }
+#script-content .sc-set { color:var(--dim); font-style:italic; }
+#script-content .T-ln  { color: var(--T); }
+#script-content .S-ln  { color: var(--S); }
+#script-content .S2-ln { color: var(--S2); }
+#script-content .All-ln{ color: var(--ALL); }
+#script-content .sfx-ln{ color: var(--dim); font-style:italic; }
+
+/* ─── STATUS BAR ─── */
+#now-playing {
+  position:fixed; bottom:0; left:0; right:0; z-index:150;
+  height:50px;
+  background: rgba(14,15,19,0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: 0 20px;
+  display:flex; align-items:center; gap:12px;
+  transform: translateY(100%);
+  transition: transform 0.2s ease;
+}
+#now-playing.show { transform: translateY(0); }
+.np-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--gold);
+  animation: pulse 1s ease-in-out infinite;
+  flex-shrink:0;
+}
+#np-text {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.85rem;
+  flex:1; min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color:var(--text);
+}
+#np-stop {
+  background:var(--red);
+  border:none;
+  color:#fff;
+  border-radius:6px;
+  padding:5px 14px;
+  font-size:0.7rem;
+  font-family:'DM Mono',monospace;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.scene { animation: fadeUp 0.4s ease both; }
+.scene:nth-child(1) { animation-delay:0.05s; }
+.scene:nth-child(2) { animation-delay:0.1s; }
+.scene:nth-child(3) { animation-delay:0.15s; }
+.scene:nth-child(4) { animation-delay:0.2s; }
+.scene:nth-child(5) { animation-delay:0.25s; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:560px){
+  .av-col { width:44px; padding-left:10px; }
+  .jp-text { font-size:0.95rem; }
+  .play-all-btn span { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="topbar">
+  <div class="topbar-logo">
+    きょうしつ Audio
+    <span>TOPIC 01</span>
+  </div>
+  <div class="topbar-right">
+    <div class="speed-wrap">
+      <label>TỐC ĐỘ</label>
+      <select id="spd">
+        <option value="0.5">0.5× rất chậm</option>
+        <option value="0.7">0.7× chậm</option>
+        <option value="0.85" selected>0.85× bình thường</option>
+        <option value="1.0">1.0× nhanh</option>
+      </select>
+    </div>
+    <button class="tb-btn" id="btn-roma" onclick="toggleLayer('roma')">Ẩn romaji</button>
+    <button class="tb-btn" id="btn-vn"   onclick="toggleLayer('vn')">Ẩn dịch</button>
+    <button class="tb-btn" onclick="openScript()">📋 Script</button>
+    <button class="tb-btn" onclick="stopAll()">⏹</button>
+  </div>
+</div>
+
+<!-- ═══ SCRIPT OVERLAY ═══ -->
+<div class="script-overlay" id="script-overlay">
+  <div class="script-header">
+    <div>
+      <h2>📻 Script ghi âm</h2>
+      <p>Copy toàn bộ và đọc thành tiếng để tạo file audio · Chrome TTS hoặc tự đọc</p>
+    </div>
+    <button class="close-script" onclick="closeScript()">✕ Đóng</button>
+  </div>
+  <pre id="script-content"></pre>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Marugoto Starter A1 · きょうしつのことば 1·2·3</div>
+    <h1><span class="jp">きょうしつ</span>の<br>ハッシュ会話</h1>
+    <p class="hero-sub">5 cảnh hội thoại tự nhiên · Bấm dòng = nghe tiếng Nhật · Bấm ▶ = nghe toàn cảnh</p>
+    <div class="hero-legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--T)"></div><span class="leg-jp">先生</span><span>Giáo viên</span></div>
+      <div class="leg"><div class="leg-dot" style="background:var(--S)"></div><span class="leg-jp">Minh くん</span><span>Học sinh nam</span></div>
+      <div class="leg"><div class="leg-dot" style="background:var(--S2)"></div><span class="leg-jp">Lan さん</span><span>Học sinh nữ</span></div>
+      <div class="leg"><div class="leg-dot" style="background:var(--ALL)"></div><span class="leg-jp">みんな</span><span>Cả lớp đồng thanh</span></div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div class="guide">
+    🎙 <strong>Để tạo file audio:</strong> Bật <code>Chrome / Edge</code> → nhấn <strong>▶ Phát cả cảnh</strong> → dùng <code>Audacity / Voice Recorder</code> ghi lại âm thanh từ loa máy tính. Hoặc nhấn <code>📋 Script</code> để xem toàn bộ kịch bản và tự đọc thành tiếng. Điều chỉnh tốc độ <code>0.5×</code> để nghe rõ từng từ.
+  </div>
+
+  <!-- ════ SCENE 1 ════ -->
+  <div class="scene" id="sc1" data-scene="1">
+    <div class="scene-head">
+      <div class="sc-num">1</div>
+      <div class="sc-info">
+        <div class="sc-title">
+          <span class="jp-t">じゅぎょうのはじめ</span>
+          <span>— Đầu giờ học</span>
+        </div>
+        <div class="sc-sub">Giáo viên vào lớp · Điểm danh · Phân phát giáo cụ</div>
+        <div class="sc-tags">
+          <span class="sc-tag">みなさん</span><span class="sc-tag">せんせい</span>
+          <span class="sc-tag">きょうかしょ</span><span class="sc-tag">わすれました</span>
+          <span class="sc-tag">かしてください</span>
+        </div>
+      </div>
+      <button class="play-all-btn" id="pab1" onclick="playScene(1,event)">
+        <span>▶</span><span>Phát cả cảnh</span>
+      </button>
+    </div>
+
+    <div class="setting">チャイムが なります。先生が きょうしつに はいります。</div>
+
+    <div class="dlines" id="dl1">
+
+      <div class="dline sfx"><div class="sfx-inner">🔔 [チャイムが なります — Chuông reo]</div></div>
+
+      <div class="dline" data-jp="みなさん、おはようございます。きょうも　いっしょに　べんきょうしましょう。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">みなさん</span>、おはようございます。きょうも　いっしょに　<span class="hl">べんきょうしましょう</span>。</div>
+          <div class="roma-text">Minasan, ohayoo gozaimasu. Kyoo mo issho ni benkyoo shimashoo.</div>
+          <div class="vn-text">Chào buổi sáng mọi người. Hôm nay chúng ta cùng học nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="おはようございます、先生！">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text">おはようございます、<span class="hl">せんせい</span>！</div>
+          <div class="roma-text">Ohayoo gozaimasu, sensee!</div>
+          <div class="vn-text">Chào buổi sáng thầy/cô!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="では、じゅぎょうをはじめます。きょうかしょを　だしてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、じゅぎょうをはじめます。<span class="hl">きょうかしょ</span>を　だしてください。</div>
+          <div class="roma-text">Dewa, jugyoo o hajimemasu. Kyookasho o dashite kudasai.</div>
+          <div class="vn-text">Được rồi, bắt đầu giờ học. Lấy sách giáo khoa ra đi.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="あのう、すみません。きょうかしょを　わすれました。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">あのう、すみません。<span class="hl">きょうかしょ</span>を　<span class="hl">わすれました</span>。</div>
+          <div class="roma-text">Anoo, sumimasen. Kyookasho o wasuremashita.</div>
+          <div class="vn-text">Ờ... xin lỗi thầy/cô. Em quên mang sách giáo khoa rồi ạ.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="そうですか。じゃあ、となりのひとの　きょうかしょを　いっしょに　みてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">そうですか。じゃあ、<span class="hl">となりのひと</span>の　きょうかしょを　いっしょに　みてください。</div>
+          <div class="roma-text">Soo desu ka. Jaa, tonari no hito no kyookasho o issho ni mite kudasai.</div>
+          <div class="vn-text">Vậy à. Thì xem chung sách với bạn ngồi cạnh nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="Lan さん、きょうかしょを　かしてください。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">Lan さん、<span class="hl">きょうかしょ</span>を　<span class="hl">かしてください</span>。</div>
+          <div class="roma-text">Lan-san, kyookasho o kashite kudasai.</div>
+          <div class="vn-text">Lan ơi, cho mình mượn sách giáo khoa với.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい、どうぞ。いっしょに　みましょう。">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい、どうぞ。いっしょに　みましょう。</div>
+          <div class="roma-text">Hai, doozo. Issho ni mimashoo.</div>
+          <div class="vn-text">Vâng, đây bạn. Cùng xem nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="ありがとうございます。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">ありがとうございます。</div>
+          <div class="roma-text">Arigatoo gozaimasu.</div>
+          <div class="vn-text">Cảm ơn bạn.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+    </div>
+    <div class="vocab-strip">
+      <span class="vocab-strip-label">📌 Từ khóa</span>
+      <div class="v-chip" onclick="say('みなさん')"><span class="jp">みなさん</span><span class="vn">mọi người</span></div>
+      <div class="v-chip" onclick="say('きょうかしょ')"><span class="jp">きょうかしょ</span><span class="vn">sách GK</span></div>
+      <div class="v-chip" onclick="say('わすれました')"><span class="jp">わすれました</span><span class="vn">quên rồi</span></div>
+      <div class="v-chip" onclick="say('となりのひと')"><span class="jp">となりのひと</span><span class="vn">bạn cạnh</span></div>
+      <div class="v-chip" onclick="say('かしてください')"><span class="jp">かしてください</span><span class="vn">cho mượn</span></div>
+    </div>
+  </div>
+
+  <!-- ════ SCENE 2 ════ -->
+  <div class="scene" id="sc2" data-scene="2">
+    <div class="scene-head">
+      <div class="sc-num">2</div>
+      <div class="sc-info">
+        <div class="sc-title"><span class="jp-t">よむ・かく・ きく</span><span>— Nghe Nói Đọc Viết</span></div>
+        <div class="sc-sub">Hoạt động 4 kỹ năng · Giáo viên hướng dẫn bài tập</div>
+        <div class="sc-tags">
+          <span class="sc-tag">ホワイトボード</span><span class="sc-tag">よみます</span>
+          <span class="sc-tag">かきます</span><span class="sc-tag">もういちど</span>
+          <span class="sc-tag">わかりました</span>
+        </div>
+      </div>
+      <button class="play-all-btn" id="pab2" onclick="playScene(2,event)"><span>▶</span><span>Phát cả cảnh</span></button>
+    </div>
+    <div class="setting">先生が ホワイトボードに ことばを かきます。がくせいが ノートを だします。</div>
+    <div class="dlines" id="dl2">
+
+      <div class="dline sfx"><div class="sfx-inner">🖊️ [先生が ホワイトボードに かきます — Viết lên bảng]</div></div>
+
+      <div class="dline" data-jp="みなさん、ホワイトボードを　みてください。このことばを　よんでみましょう。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">みなさん</span>、<span class="hl">ホワイトボード</span>を　みてください。このことばを　<span class="hl">よんで</span>みましょう。</div>
+          <div class="roma-text">Minasan, howaito-boodo o mite kudasai. Kono kotoba o yonde mimashoo.</div>
+          <div class="vn-text">Mọi người nhìn lên bảng trắng. Thử đọc từ này nào.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="えんぴつ！">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">えんぴつ</span>！</div>
+          <div class="roma-text">Enpitsu!</div>
+          <div class="vn-text">Bút chì!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="そうです、よくできました！じゃあ、ノートに　かいてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">そうです、よくできました！じゃあ、<span class="hl">ノート</span>に　<span class="hl">かいて</span>ください。</div>
+          <div class="roma-text">Soo desu, yoku dekimashita! Jaa, nooto ni kaite kudasai.</div>
+          <div class="vn-text">Đúng rồi, giỏi lắm! Thì viết vào vở đi.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline sfx"><div class="sfx-inner">✏️ [えんぴつで ノートに かきます — Viết vào vở]</div></div>
+
+      <div class="dline" data-jp="すみません。もういちど　いってください。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">すみません。<span class="hl">もういちど　いってください</span>。</div>
+          <div class="roma-text">Sumimasen. Moo ichido itte kudasai.</div>
+          <div class="vn-text">Xin lỗi ạ. Thầy/cô nói lại một lần nữa được không?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい。ノートに　かいてください。ゆっくり　いいます。ノート　に　か・い・て・く・だ・さ・い。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい。<span class="hl">ノート</span>に　かいてください。ゆっくり　いいます。「ノートに　か・い・て・く・だ・さ・い。」</div>
+          <div class="roma-text">Hai. Nooto ni kaite kudasai. Yukkuri iimasu. "Nooto ni — ka-i-te-ku-da-sa-i."</div>
+          <div class="vn-text">Vâng. Viết vào vở. Cô nói chậm lại nhé: "Nooto ni — ka-i-te-ku-da-sa-i."</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="わかりました！ありがとうございます。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">わかりました</span>！ありがとうございます。</div>
+          <div class="roma-text">Wakarimashita! Arigatoo gozaimasu.</div>
+          <div class="vn-text">Em hiểu rồi ạ! Cảm ơn thầy/cô.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="じゃあ、ともだちと　かいわをしてください。ペンか　えんぴつを　かして　あげてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">じゃあ、<span class="hl">ともだち</span>と　<span class="hl">かいわを</span>してください。<span class="hl">ペン</span>か　<span class="hl">えんぴつ</span>を　かして　あげてください。</div>
+          <div class="roma-text">Jaa, tomodachi to kaiwa o shite kudasai. Pen ka enpitsu o kashite agete kudasai.</div>
+          <div class="vn-text">Thì hội thoại với bạn đi. Hãy cho bạn mượn bút hoặc bút chì nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline sfx"><div class="sfx-inner">🗣️ [がくせいが はなしています — Học sinh nói chuyện với nhau]</div></div>
+
+      <div class="dline" data-jp="Minh くん、ペンを　かしてください。わたしの　ペンが　ありません。">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">Minh くん、<span class="hl">ペン</span>を　<span class="hl">かして</span>ください。わたしの　<span class="hl">ペン</span>が　ありません。</div>
+          <div class="roma-text">Minh-kun, pen o kashite kudasai. Watashi no pen ga arimasen.</div>
+          <div class="vn-text">Minh ơi, cho mình mượn bút đi. Mình không có bút.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい、どうぞ。けしごむも　つかっていいですよ。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい、どうぞ。<span class="hl">けしごむ</span>も　つかっていいですよ。</div>
+          <div class="roma-text">Hai, doozo. Keshigomu mo tsukatte ii desu yo.</div>
+          <div class="vn-text">Đây bạn. Tẩy cũng dùng được nha.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="ありがとう！">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">ありがとう！</div>
+          <div class="roma-text">Arigatoo!</div>
+          <div class="vn-text">Cảm ơn bạn!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+    </div>
+    <div class="vocab-strip">
+      <span class="vocab-strip-label">📌 Từ khóa</span>
+      <div class="v-chip" onclick="say('ホワイトボード')"><span class="jp">ホワイトボード</span><span class="vn">bảng trắng</span></div>
+      <div class="v-chip" onclick="say('よみます')"><span class="jp">よみます</span><span class="vn">đọc</span></div>
+      <div class="v-chip" onclick="say('かきます')"><span class="jp">かきます</span><span class="vn">viết</span></div>
+      <div class="v-chip" onclick="say('もういちどいってください')"><span class="jp">もういちど…</span><span class="vn">nói lại</span></div>
+      <div class="v-chip" onclick="say('わかりました')"><span class="jp">わかりました</span><span class="vn">hiểu rồi</span></div>
+      <div class="v-chip" onclick="say('えんぴつ')"><span class="jp">えんぴつ</span><span class="vn">bút chì</span></div>
+      <div class="v-chip" onclick="say('けしごむ')"><span class="jp">けしごむ</span><span class="vn">tẩy</span></div>
+    </div>
+  </div>
+
+  <!-- ════ SCENE 3 ════ -->
+  <div class="scene" id="sc3" data-scene="3">
+    <div class="scene-head">
+      <div class="sc-num">3</div>
+      <div class="sc-info">
+        <div class="sc-title"><span class="jp-t">もんだいとこたえ</span><span>— Hỏi & Trả lời</span></div>
+        <div class="sc-sub">Kiểm tra từ vựng · Học sinh hỏi nghĩa từ · Giải thích</div>
+        <div class="sc-tags">
+          <span class="sc-tag">もんだい</span><span class="sc-tag">こたえ</span>
+          <span class="sc-tag">まる・ばつ</span><span class="sc-tag">どういういみ</span>
+          <span class="sc-tag">じしょ</span>
+        </div>
+      </div>
+      <button class="play-all-btn" id="pab3" onclick="playScene(3,event)"><span>▶</span><span>Phát cả cảnh</span></button>
+    </div>
+    <div class="setting">先生が もんだいを だします。がくせいが てをあげます。</div>
+    <div class="dlines" id="dl3">
+
+      <div class="dline" data-jp="では、もんだいです。これは　なんですか。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、<span class="hl">もんだい</span>です。これは　なんですか。</div>
+          <div class="roma-text">Dewa, mondai desu. Kore wa nan desu ka.</div>
+          <div class="vn-text">Được rồi, câu hỏi đây. Đây là cái gì?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline sfx"><div class="sfx-inner">🙋 [Minh くんが てをあげます — Minh giơ tay]</div></div>
+
+      <div class="dline" data-jp="はい！じしょです！">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい！<span class="hl">じしょ</span>です！</div>
+          <div class="roma-text">Hai! Jisho desu!</div>
+          <div class="vn-text">Dạ! Đó là từ điển ạ!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="そうです！まる！よくできました、Minh くん。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">そうです！<span class="hl">まる</span>！よくできました、Minh くん。</div>
+          <div class="roma-text">Soo desu! Maru! Yoku dekimashita, Minh-kun.</div>
+          <div class="vn-text">Đúng rồi! ○ Giỏi lắm Minh ơi.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="すみません、先生。「じむしつ」って　どういう　いみですか。">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">すみません、せんせい。「<span class="hl">じむしつ</span>」って　<span class="hl">どういう　いみですか</span>。</div>
+          <div class="roma-text">Sumimasen, sensee. "Jimushitsu" tte doo yuu imi desu ka.</div>
+          <div class="vn-text">Xin lỗi thầy/cô. "Jimushitsu" có nghĩa là gì vậy ạ?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="じむしつは　英語で　「office」です。先生が　しごとをする　へやですよ。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">じむしつ</span>は　英語で「office」です。<span class="hl">せんせい</span>が　しごとをする　へやですよ。</div>
+          <div class="roma-text">Jimushitsu wa Eego de "office" desu. Sensee ga shigoto o suru heya desu yo.</div>
+          <div class="vn-text">Jimushitsu tiếng Anh là "office" — phòng làm việc. Là phòng nơi giáo viên làm việc đó.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="ああ、わかりました。ありがとうございます！">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">ああ、<span class="hl">わかりました</span>。ありがとうございます！</div>
+          <div class="roma-text">Aa, wakarimashita. Arigatoo gozaimasu!</div>
+          <div class="vn-text">Ồ, em hiểu rồi ạ. Cảm ơn thầy/cô!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="では、つぎのもんだい。このことばを　よんでください。クラス！">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、つぎの<span class="hl">もんだい</span>。このことばを　よんでください。「<span class="hl">クラス</span>！」</div>
+          <div class="roma-text">Dewa, tsugi no mondai. Kono kotoba o yonde kudasai. "Kurasu!"</div>
+          <div class="vn-text">Được rồi, câu hỏi tiếp theo. Đọc từ này đi. "Kurasu!"</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="クラス！">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">クラス</span>！</div>
+          <div class="roma-text">Kurasu!</div>
+          <div class="vn-text">Lớp học!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+    </div>
+    <div class="vocab-strip">
+      <span class="vocab-strip-label">📌 Từ khóa</span>
+      <div class="v-chip" onclick="say('もんだい')"><span class="jp">もんだい</span><span class="vn">câu hỏi</span></div>
+      <div class="v-chip" onclick="say('こたえ')"><span class="jp">こたえ</span><span class="vn">câu trả lời</span></div>
+      <div class="v-chip" onclick="say('まる')"><span class="jp">まる ○</span><span class="vn">đúng</span></div>
+      <div class="v-chip" onclick="say('ばつ')"><span class="jp">ばつ ✗</span><span class="vn">sai</span></div>
+      <div class="v-chip" onclick="say('じしょ')"><span class="jp">じしょ</span><span class="vn">từ điển</span></div>
+      <div class="v-chip" onclick="say('じむしつ')"><span class="jp">じむしつ</span><span class="vn">phòng GV</span></div>
+      <div class="v-chip" onclick="say('どういういみですか')"><span class="jp">どういういみ？</span><span class="vn">nghĩa là gì?</span></div>
+    </div>
+  </div>
+
+  <!-- ════ SCENE 4 ════ -->
+  <div class="scene" id="sc4" data-scene="4">
+    <div class="scene-head">
+      <div class="sc-num">4</div>
+      <div class="sc-info">
+        <div class="sc-title"><span class="jp-t">れんしゅうのじかん</span><span>— Giờ luyện tập</span></div>
+        <div class="sc-sub">Giải thích · Hỏi thêm · Luyện theo cặp</div>
+        <div class="sc-tags">
+          <span class="sc-tag">れんしゅう</span><span class="sc-tag">せつめい</span>
+          <span class="sc-tag">わかりません</span><span class="sc-tag">もうすこしゆっくり</span>
+          <span class="sc-tag">ページ</span>
+        </div>
+      </div>
+      <button class="play-all-btn" id="pab4" onclick="playScene(4,event)"><span>▶</span><span>Phát cả cảnh</span></button>
+    </div>
+    <div class="setting">先生が ページをあけます。がくせいが れんしゅうのじゅんびをします。</div>
+    <div class="dlines" id="dl4">
+
+      <div class="dline" data-jp="では、れんしゅうをしましょう。きょうかしょの　ページ　じゅうごを　ひらいてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、<span class="hl">れんしゅう</span>をしましょう。きょうかしょの　<span class="hl">ページ</span>　じゅうごを　ひらいてください。</div>
+          <div class="roma-text">Dewa, renshuu o shimashoo. Kyookasho no peeji juugo o hiraite kudasai.</div>
+          <div class="vn-text">Được rồi, cùng luyện tập nào. Mở sách giáo khoa trang 15.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="すみません、もうすこし　ゆっくり　いってください。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">すみません、<span class="hl">もうすこし　ゆっくり　いってください</span>。</div>
+          <div class="roma-text">Sumimasen, moo sukoshi yukkuri itte kudasai.</div>
+          <div class="vn-text">Xin lỗi ạ, thầy/cô nói chậm hơn một chút được không?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい。ページ…じゅう…ご。わかりましたか。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい。<span class="hl">ページ</span>…じゅう…ご。わかりましたか。</div>
+          <div class="roma-text">Hai. Peeji… juu… go. Wakarimashita ka.</div>
+          <div class="vn-text">Vâng. Trang... mười... lăm. Hiểu chưa?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="わかりました。">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">わかりました</span>。</div>
+          <div class="roma-text">Wakarimashita.</div>
+          <div class="vn-text">Dạ hiểu rồi ạ.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="この　れいを　みてください。わかりましたか。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">この　<span class="hl">れい</span>を　みてください。わかりましたか。</div>
+          <div class="roma-text">Kono ree o mite kudasai. Wakarimashita ka.</div>
+          <div class="vn-text">Nhìn vào ví dụ này. Hiểu chưa?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="すみません、わかりません。もういちど　せつめいしてください。">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">すみません、<span class="hl">わかりません</span>。もういちど　<span class="hl">せつめいして</span>ください。</div>
+          <div class="roma-text">Sumimasen, wakarimasen. Moo ichido setsumee shite kudasai.</div>
+          <div class="vn-text">Xin lỗi ạ, em chưa hiểu. Giải thích lại một lần nữa được không ạ?</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい、いいですよ。では、ゆっくり　せつめいします。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい、いいですよ。では、ゆっくり　<span class="hl">せつめい</span>します。</div>
+          <div class="roma-text">Hai, ii desu yo. Dewa, yukkuri setsumee shimasu.</div>
+          <div class="vn-text">Được rồi, không sao. Thầy/cô giải thích chậm lại nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="ありがとうございます！わかりました！">
+        <div class="av-col"><div class="avatar av-S2">👧</div><div class="av-name S2">Lan</div></div>
+        <div class="sp-col">
+          <div class="jp-text">ありがとうございます！<span class="hl">わかりました</span>！</div>
+          <div class="roma-text">Arigatoo gozaimasu! Wakarimashita!</div>
+          <div class="vn-text">Cảm ơn thầy/cô! Em hiểu rồi ạ!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+    </div>
+    <div class="vocab-strip">
+      <span class="vocab-strip-label">📌 Từ khóa</span>
+      <div class="v-chip" onclick="say('れんしゅうをします')"><span class="jp">れんしゅう</span><span class="vn">luyện tập</span></div>
+      <div class="v-chip" onclick="say('ページ')"><span class="jp">ページ</span><span class="vn">trang</span></div>
+      <div class="v-chip" onclick="say('れい')"><span class="jp">れい</span><span class="vn">ví dụ</span></div>
+      <div class="v-chip" onclick="say('わかりません')"><span class="jp">わかりません</span><span class="vn">không hiểu</span></div>
+      <div class="v-chip" onclick="say('せつめいします')"><span class="jp">せつめい</span><span class="vn">giải thích</span></div>
+      <div class="v-chip" onclick="say('もうすこしゆっくりいってください')"><span class="jp">もうすこしゆっくり…</span><span class="vn">nói chậm hơn</span></div>
+    </div>
+  </div>
+
+  <!-- ════ SCENE 5 ════ -->
+  <div class="scene" id="sc5" data-scene="5">
+    <div class="scene-head">
+      <div class="sc-num">5</div>
+      <div class="sc-info">
+        <div class="sc-title"><span class="jp-t">しゅくだいとおわり</span><span>— Bài về nhà & Kết thúc</span></div>
+        <div class="sc-sub">Giao bài tập · Thông báo kiểm tra · Chào cuối giờ</div>
+        <div class="sc-tags">
+          <span class="sc-tag">しゅくだい</span><span class="sc-tag">テスト</span>
+          <span class="sc-tag">よしゅう</span><span class="sc-tag">ふくしゅう</span>
+          <span class="sc-tag">おつかれさまでした</span>
+        </div>
+      </div>
+      <button class="play-all-btn" id="pab5" onclick="playScene(5,event)"><span>▶</span><span>Phát cả cảnh</span></button>
+    </div>
+    <div class="setting">じゅぎょうのおわり。先生が しゅくだいをいいます。</div>
+    <div class="dlines" id="dl5">
+
+      <div class="dline" data-jp="では、きょうの　しゅくだいです。ノートに　かいてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、きょうの　<span class="hl">しゅくだい</span>です。<span class="hl">ノート</span>に　かいてください。</div>
+          <div class="roma-text">Dewa, kyoo no shukudai desu. Nooto ni kaite kudasai.</div>
+          <div class="vn-text">Được rồi, đây là bài tập về nhà hôm nay. Ghi vào vở nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline sfx"><div class="sfx-inner">✏️ [みんなが しゅくだいを ノートに かきます — Học sinh ghi bài về nhà]</div></div>
+
+      <div class="dline" data-jp="そして、つぎのじゅぎょうは　テストです。よしゅうして　きてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">そして、つぎのじゅぎょうは　<span class="hl">テスト</span>です。<span class="hl">よしゅうして</span>　きてください。</div>
+          <div class="roma-text">Soshite, tsugi no jugyoo wa tesuto desu. Yoshuu shite kite kudasai.</div>
+          <div class="vn-text">Và buổi học tới sẽ có kiểm tra. Hãy chuẩn bị bài trước nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="えっ、テストですか！わかりました。がんばります！">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text">えっ、<span class="hl">テスト</span>ですか！<span class="hl">わかりました</span>。がんばります！</div>
+          <div class="roma-text">E, tesuto desu ka! Wakarimashita. Ganbarimasu!</div>
+          <div class="vn-text">Ơ, kiểm tra ạ! Dạ hiểu rồi. Chúng em sẽ cố gắng!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="きょうの　しゅくだいを　みせてください。">
+        <div class="av-col"><div class="avatar av-S">👦</div><div class="av-name S">Minh</div></div>
+        <div class="sp-col">
+          <div class="jp-text">あのう、きょうの　<span class="hl">しゅくだい</span>を　もういちど　<span class="hl">みせてください</span>。</div>
+          <div class="roma-text">Anoo, kyoo no shukudai o moo ichido misete kudasai.</div>
+          <div class="vn-text">Ờ... cho em xem lại bài tập về nhà hôm nay với ạ.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="はい。きょうかしょの　ページ　にじゅうの　もんだいを　べんきょうしてください。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">はい。きょうかしょの　ページ　にじゅうの　<span class="hl">もんだい</span>を　<span class="hl">べんきょうして</span>ください。</div>
+          <div class="roma-text">Hai. Kyookasho no peeji nijuu no mondai o benkyoo shite kudasai.</div>
+          <div class="vn-text">Vâng. Học các bài tập ở trang 20 của sách giáo khoa nhé.</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="では、じゅぎょうをおわります。おつかれさまでした。">
+        <div class="av-col"><div class="avatar av-T">👩‍🏫</div><div class="av-name T">先生</div></div>
+        <div class="sp-col">
+          <div class="jp-text">では、じゅぎょうをおわります。<span class="hl">おつかれさまでした</span>。</div>
+          <div class="roma-text">Dewa, jugyoo o owarimasu. Otsukaresama deshita.</div>
+          <div class="vn-text">Được rồi, kết thúc giờ học. Mọi người đã vất vả rồi!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline" data-jp="おつかれさまでした！ありがとうございました！">
+        <div class="av-col"><div class="avatar av-All">👥</div><div class="av-name All">みんな</div></div>
+        <div class="sp-col">
+          <div class="jp-text"><span class="hl">おつかれさまでした</span>！ありがとうございました！</div>
+          <div class="roma-text">Otsukaresama deshita! Arigatoo gozaimashita!</div>
+          <div class="vn-text">Cảm ơn thầy/cô! Xin chào!</div>
+        </div>
+        <div class="btn-col"><button class="line-play" onclick="speakThis(event)">▶</button></div>
+      </div>
+
+      <div class="dline sfx"><div class="sfx-inner">🔔 [チャイムが なります — Chuông kết thúc]</div></div>
+
+    </div>
+    <div class="vocab-strip">
+      <span class="vocab-strip-label">📌 Từ khóa</span>
+      <div class="v-chip" onclick="say('しゅくだい')"><span class="jp">しゅくだい</span><span class="vn">bài về nhà</span></div>
+      <div class="v-chip" onclick="say('テスト')"><span class="jp">テスト</span><span class="vn">kiểm tra</span></div>
+      <div class="v-chip" onclick="say('よしゅう')"><span class="jp">よしゅう</span><span class="vn">chuẩn bị trước</span></div>
+      <div class="v-chip" onclick="say('ふくしゅう')"><span class="jp">ふくしゅう</span><span class="vn">ôn bài sau</span></div>
+      <div class="v-chip" onclick="say('みせてください')"><span class="jp">みせてください</span><span class="vn">cho xem</span></div>
+      <div class="v-chip" onclick="say('おつかれさまでした')"><span class="jp">おつかれさまでした</span><span class="vn">cảm ơn đã vất vả</span></div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- NOW PLAYING BAR -->
+<div id="now-playing">
+  <div class="np-dot"></div>
+  <div id="np-text">...</div>
+  <button id="np-stop" onclick="stopAll()">⏹ Dừng</button>
+</div>
+
+<script>
+// ─── STATE ───
+let synth = window.speechSynthesis;
+let voices = [];
+let currentLine = null;
+let sceneRunning = null;
+let sceneLines = [];
+let sceneIdx = 0;
+let romaVisible = true;
+let vnVisible = true;
+
+// Load voices
+function loadVoices(){
+  voices = synth.getVoices();
+}
+loadVoices();
+if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+
+function getJaVoice(){
+  return voices.find(v=>v.lang==='ja-JP') ||
+         voices.find(v=>v.lang.startsWith('ja')) ||
+         null;
+}
+function getRate(){ return parseFloat(document.getElementById('spd').value); }
+
+// ─── CORE SPEAK ───
+function speak(text, onEnd){
+  synth.cancel();
+  if(!text) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = getRate();
+  u.pitch = 1.0;
+  u.volume = 1.0;
+  const v = getJaVoice();
+  if(v) u.voice = v;
+  u.onend   = ()=>{ showNP(false); if(onEnd) onEnd(); };
+  u.onerror = ()=>{ showNP(false); if(onEnd) onEnd(); };
+  showNP(true, text);
+  synth.speak(u);
+}
+
+// ─── SPEAK LINE on click ───
+function speakThis(ev){
+  ev.stopPropagation();
+  const line = ev.target.closest('.dline');
+  if(!line) return;
+  stopAll();
+  activateLine(line);
+  speak(line.dataset.jp, ()=>{ deactivateLine(line); });
+}
+
+// ─── SPEAK WORD CHIP ───
+function say(text){
+  stopAll();
+  speak(text, null);
+}
+
+// ─── LINE CLICK (whole row) ───
+document.addEventListener('click', function(ev){
+  const line = ev.target.closest('.dline:not(.sfx)');
+  if(!line) return;
+  if(ev.target.closest('.line-play') || ev.target.closest('.v-chip') || ev.target.closest('.play-all-btn')) return;
+  stopAll();
+  activateLine(line);
+  speak(line.dataset.jp, ()=>{ deactivateLine(line); });
+});
+
+function activateLine(el){
+  if(currentLine) deactivateLine(currentLine);
+  currentLine = el;
+  el.classList.add('active');
+}
+function deactivateLine(el){
+  if(el) el.classList.remove('active');
+  currentLine = null;
+}
+
+// ─── PLAY FULL SCENE ───
+function playScene(n, ev){
+  ev.stopPropagation();
+  const id = 'pab'+n;
+  if(sceneRunning === n){ stopAll(); return; }
+  stopAll();
+  const body = document.getElementById('dl'+n);
+  const lines = Array.from(body.querySelectorAll('.dline[data-jp]'));
+  if(!lines.length) return;
+
+  sceneRunning = n;
+  sceneLines = lines;
+  sceneIdx = 0;
+  const btn = document.getElementById(id);
+  btn.classList.add('stop');
+  btn.innerHTML = '<span>⏸</span><span>Dừng lại</span>';
+  playNext(n);
+}
+
+function playNext(n){
+  if(sceneIdx >= sceneLines.length || sceneRunning !== n){ finishScene(n); return; }
+  const line = sceneLines[sceneIdx];
+  activateLine(line);
+  line.scrollIntoView({behavior:'smooth', block:'nearest'});
+  speak(line.dataset.jp, ()=>{
+    deactivateLine(line);
+    sceneIdx++;
+    setTimeout(()=>playNext(n), 350);
+  });
+}
+
+function finishScene(n){
+  sceneRunning = null;
+  const btn = document.getElementById('pab'+n);
+  if(btn){ btn.classList.remove('stop'); btn.innerHTML='<span>▶</span><span>Phát cả cảnh</span>'; }
+  showNP(false);
+}
+
+// ─── STOP ALL ───
+function stopAll(){
+  synth.cancel();
+  showNP(false);
+  if(sceneRunning !== null){ finishScene(sceneRunning); }
+  document.querySelectorAll('.dline.active').forEach(l=>l.classList.remove('active'));
+  currentLine = null;
+}
+
+// ─── NOW PLAYING BAR ───
+function showNP(on, text=''){
+  const bar = document.getElementById('now-playing');
+  if(on){
+    document.getElementById('np-text').textContent = text;
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+// ─── TOGGLE LAYERS ───
+function toggleLayer(layer){
+  if(layer==='roma'){
+    romaVisible = !romaVisible;
+    document.querySelectorAll('.roma-text').forEach(el=>el.style.display=romaVisible?'':'none');
+    const btn = document.getElementById('btn-roma');
+    btn.textContent = romaVisible ? 'Ẩn romaji' : 'Hiện romaji';
+    btn.classList.toggle('on', !romaVisible);
+  } else {
+    vnVisible = !vnVisible;
+    document.querySelectorAll('.vn-text').forEach(el=>el.style.display=vnVisible?'':'none');
+    const btn = document.getElementById('btn-vn');
+    btn.textContent = vnVisible ? 'Ẩn dịch' : 'Hiện dịch';
+    btn.classList.toggle('on', !vnVisible);
+  }
+}
+
+// ─── SCRIPT OVERLAY ───
+function openScript(){
+  const scenes = [
+    {
+      num:'1', title:'じゅぎょうのはじめ — Đầu giờ học',
+      setting:'チャイムが なります。先生が きょうしつに はいります。',
+      lines:[
+        {who:'[SFX]',  jp:'🔔 チャイムが なります'},
+        {who:'先生  ',  jp:'みなさん、おはようございます。きょうも いっしょに べんきょうしましょう。'},
+        {who:'みんな',  jp:'おはようございます、せんせい！'},
+        {who:'先生  ',  jp:'では、じゅぎょうをはじめます。きょうかしょを だしてください。'},
+        {who:'Minh  ',  jp:'あのう、すみません。きょうかしょを わすれました。'},
+        {who:'先生  ',  jp:'そうですか。じゃあ、となりのひとの きょうかしょを いっしょに みてください。'},
+        {who:'Minh  ',  jp:'Lan さん、きょうかしょを かしてください。'},
+        {who:'Lan   ',  jp:'はい、どうぞ。いっしょに みましょう。'},
+        {who:'Minh  ',  jp:'ありがとうございます。'},
+      ]
+    },
+    {
+      num:'2', title:'よむ・かく・きく — Nghe Nói Đọc Viết',
+      setting:'先生が ホワイトボードに ことばを かきます。',
+      lines:[
+        {who:'[SFX]',  jp:'🖊️ ホワイトボードに かきます'},
+        {who:'先生  ',  jp:'みなさん、ホワイトボードを みてください。このことばを よんでみましょう。'},
+        {who:'みんな',  jp:'えんぴつ！'},
+        {who:'先生  ',  jp:'そうです、よくできました！じゃあ、ノートに かいてください。'},
+        {who:'[SFX]',  jp:'✏️ えんぴつで ノートに かきます'},
+        {who:'Minh  ',  jp:'すみません。もういちど いってください。'},
+        {who:'先生  ',  jp:'はい。ノートに かいてください。ゆっくり いいます。「ノートに か・い・て・く・だ・さ・い。」'},
+        {who:'Minh  ',  jp:'わかりました！ありがとうございます。'},
+        {who:'先生  ',  jp:'じゃあ、ともだちと かいわをしてください。ペンか えんぴつを かして あげてください。'},
+        {who:'[SFX]',  jp:'🗣️ がくせいが はなしています'},
+        {who:'Lan   ',  jp:'Minh くん、ペンを かしてください。わたしの ペンが ありません。'},
+        {who:'Minh  ',  jp:'はい、どうぞ。けしごむも つかっていいですよ。'},
+        {who:'Lan   ',  jp:'ありがとう！'},
+      ]
+    },
+    {
+      num:'3', title:'もんだいとこたえ — Hỏi & Trả lời',
+      setting:'先生が もんだいを だします。がくせいが てをあげます。',
+      lines:[
+        {who:'先生  ',  jp:'では、もんだいです。これは なんですか。'},
+        {who:'[SFX]',  jp:'🙋 Minh くんが てをあげます'},
+        {who:'Minh  ',  jp:'はい！じしょです！'},
+        {who:'先生  ',  jp:'そうです！まる！よくできました、Minh くん。'},
+        {who:'Lan   ',  jp:'すみません、せんせい。「じむしつ」って どういう いみですか。'},
+        {who:'先生  ',  jp:'じむしつは 英語で 「office」です。せんせいが しごとをする へやですよ。'},
+        {who:'Lan   ',  jp:'ああ、わかりました。ありがとうございます！'},
+        {who:'先生  ',  jp:'では、つぎのもんだい。このことばを よんでください。「クラス！」'},
+        {who:'みんな',  jp:'クラス！'},
+      ]
+    },
+    {
+      num:'4', title:'れんしゅうのじかん — Giờ luyện tập',
+      setting:'先生が ページをあけます。がくせいが れんしゅうのじゅんびをします。',
+      lines:[
+        {who:'先生  ',  jp:'では、れんしゅうをしましょう。きょうかしょの ページ じゅうごを ひらいてください。'},
+        {who:'Minh  ',  jp:'すみません、もうすこし ゆっくり いってください。'},
+        {who:'先生  ',  jp:'はい。ページ…じゅう…ご。わかりましたか。'},
+        {who:'みんな',  jp:'わかりました。'},
+        {who:'先生  ',  jp:'この れいを みてください。わかりましたか。'},
+        {who:'Lan   ',  jp:'すみません、わかりません。もういちど せつめいしてください。'},
+        {who:'先生  ',  jp:'はい、いいですよ。では、ゆっくり せつめいします。'},
+        {who:'Lan   ',  jp:'ありがとうございます！わかりました！'},
+      ]
+    },
+    {
+      num:'5', title:'しゅくだいとおわり — Bài về nhà & Kết thúc',
+      setting:'じゅぎょうのおわり。先生が しゅくだいをいいます。',
+      lines:[
+        {who:'先生  ',  jp:'では、きょうの しゅくだいです。ノートに かいてください。'},
+        {who:'[SFX]',  jp:'✏️ みんなが しゅくだいを ノートに かきます'},
+        {who:'先生  ',  jp:'そして、つぎのじゅぎょうは テストです。よしゅうして きてください。'},
+        {who:'みんな',  jp:'えっ、テストですか！わかりました。がんばります！'},
+        {who:'Minh  ',  jp:'あのう、きょうの しゅくだいを もういちど みせてください。'},
+        {who:'先生  ',  jp:'はい。きょうかしょの ページ にじゅうの もんだいを べんきょうしてください。'},
+        {who:'先生  ',  jp:'では、じゅぎょうをおわります。おつかれさまでした。'},
+        {who:'みんな',  jp:'おつかれさまでした！ありがとうございました！'},
+        {who:'[SFX]',  jp:'🔔 チャイムが なります'},
+      ]
+    }
+  ];
+
+  let out = '';
+  out += '════════════════════════════════════════════\n';
+  out += ' きょうしつのことば AUDIO SCRIPT\n';
+  out += ' まるごと Starter A1 · Chủ đề 1\n';
+  out += '════════════════════════════════════════════\n\n';
+  out += '登場人物 / Nhân vật:\n';
+  out += '  先生  = Giáo viên\n';
+  out += '  Minh  = Học sinh nam\n';
+  out += '  Lan   = Học sinh nữ\n';
+  out += '  みんな = Cả lớp đồng thanh\n';
+  out += '  [SFX] = Âm thanh / chú thích bối cảnh\n\n';
+
+  scenes.forEach(sc=>{
+    out += `────────────────────────────────────────────\n`;
+    out += `シーン ${sc.num}: ${sc.title}\n`;
+    out += `[場面] ${sc.setting}\n`;
+    out += `────────────────────────────────────────────\n`;
+    sc.lines.forEach(l=>{
+      if(l.who==='[SFX]'){
+        out += `\n  ${l.jp}\n\n`;
+      } else {
+        out += `${l.who}: ${l.jp}\n`;
+      }
+    });
+    out += '\n';
+  });
+
+  out += '════════════════════════════════════════════\n';
+  out += '🎙 GHI ÂM TIP:\n';
+  out += '  · Đọc [SFX] = tạo âm thanh hoặc bỏ qua\n';
+  out += '  · Nghỉ 1-2 giây giữa các lượt nói\n';
+  out += '  · Nghỉ 3-4 giây giữa các cảnh\n';
+  out += '  · Dùng tốc độ 0.5× để nghe học từng dòng\n';
+  out += '════════════════════════════════════════════\n';
+
+  // Build colored HTML
+  let html = '';
+  const lines = out.split('\n');
+  lines.forEach(line=>{
+    if(line.includes('シーン') || line.startsWith('════') || line.startsWith('────')){
+      html += `<span class="sc-hdr">${escHtml(line)}</span>\n`;
+    } else if(line.startsWith('  先生') || line.startsWith('[場面]')){
+      html += `<span class="sc-set">${escHtml(line)}</span>\n`;
+    } else if(line.startsWith('先生  :')){
+      html += `<span class="T-ln">${escHtml(line)}</span>\n`;
+    } else if(line.startsWith('Minh  :')){
+      html += `<span class="S-ln">${escHtml(line)}</span>\n`;
+    } else if(line.startsWith('Lan   :')){
+      html += `<span class="S2-ln">${escHtml(line)}</span>\n`;
+    } else if(line.startsWith('みんな:')){
+      html += `<span class="All-ln">${escHtml(line)}</span>\n`;
+    } else if(line.trim().startsWith('🔔')||line.trim().startsWith('✏️')||line.trim().startsWith('🖊️')||line.trim().startsWith('🗣️')||line.trim().startsWith('🙋')){
+      html += `<span class="sfx-ln">${escHtml(line)}</span>\n`;
+    } else {
+      html += escHtml(line)+'\n';
+    }
+  });
+
+  document.getElementById('script-content').innerHTML = html;
+  document.getElementById('script-overlay').classList.add('open');
+}
+
+function closeScript(){
+  document.getElementById('script-overlay').classList.remove('open');
+}
+
+function escHtml(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>
